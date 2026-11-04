@@ -29,8 +29,19 @@ return {
                     vim.lsp.buf.format({ async = true })
                 end, opts)
 
-                vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
-                vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+                local function jump_diagnostic(count)
+                    return function()
+                        vim.diagnostic.jump({
+                            count = count,
+                            on_jump = function(_, jumped_bufnr)
+                                vim.diagnostic.open_float({ bufnr = jumped_bufnr, scope = "cursor", focus = false })
+                            end,
+                        })
+                    end
+                end
+
+                vim.keymap.set("n", "[d", jump_diagnostic(-1), opts)
+                vim.keymap.set("n", "]d", jump_diagnostic(1), opts)
                 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, opts)
                 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
             end
