@@ -32,7 +32,7 @@ vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Перейти в сплит с
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Перейти в сплит справа" })
 
 -- Визуальный режим
-vim.keymap.set("v", "K", "<cmd>m '<-2<CR>gv=gv", { desc = "Переместить строку вверх" })
-vim.keymap.set("v", "J", "<cmd>m '>+1<CR>gv=gv", { desc = "Переместить строку вниз" })
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Переместить строку вверх" })
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Переместить строку вниз" })
 vim.keymap.set("v", "<", "<gv", { desc = "Сдвинуть влево" })
 vim.keymap.set("v", ">", ">gv", { desc = "Сдвинуть вправо" })
