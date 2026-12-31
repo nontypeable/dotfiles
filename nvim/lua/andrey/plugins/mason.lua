@@ -1,3 +1,5 @@
+local servers = require("andrey.servers")
+
 return {
     {
         "williamboman/mason.nvim",
@@ -15,17 +17,13 @@ return {
     },
     {
         "williamboman/mason-lspconfig.nvim",
-        dependencies = { "williamboman/mason.nvim" },
+        dependencies = {
+            "williamboman/mason.nvim",
+            "neovim/nvim-lspconfig",
+        },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = {
-                    "rust_analyzer",
-                    "pyright",
-                    "clangd",
-                    "gopls",
-                    "ts_ls",
-                    "lua_ls",
-                },
+                ensure_installed = servers,
             })
         end,
     },

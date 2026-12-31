@@ -9,7 +9,7 @@ return {
         },
         cmd = "Neotree",
         keys = {
-            { "<leader>`", "<cmd>Neotree toggle<CR>", desc = "Toggle neo-tree" },
+            { "<leader>`", "<cmd>Neotree toggle<CR>", desc = "Показать/скрыть neo-tree" },
         },
         config = function()
             require("neo-tree").setup({
@@ -23,6 +23,7 @@ return {
                     follow_current_file = {
                         enabled = true,
                     },
+                    use_libuv_file_watcher = true,
                     hijack_netrw_behavior = "disabled",
                 },
             })

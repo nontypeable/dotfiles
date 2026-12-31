@@ -3,12 +3,30 @@ return {
     version = "*",
     dependencies = {
         "nvim-lua/plenary.nvim",
-        { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+        {
+            "nvim-telescope/telescope-fzf-native.nvim",
+            build = function()
+                if vim.fn.executable("make") ~= 1 or vim.fn.executable("cc") ~= 1 then
+                    vim.notify_once(
+                        "[andrey] make или cc не найдены: fzf-native не собран, поиск будет медленнее",
+                        vim.log.levels.WARN
+                    )
+                    return
+                end
+                vim.fn.system({ "make" })
+                if vim.v.shell_error ~= 0 then
+                    vim.notify_once(
+                        "[andrey] fzf-native не собрался: :Lazy build telescope-fzf-native.nvim",
+                        vim.log.levels.WARN
+                    )
+                end
+            end,
+        },
     },
     cmd = "Telescope",
     keys = {
-        { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
-        { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Live grep" },
+        { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Найти файлы" },
+        { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Поиск по содержимому" },
     },
 
     config = function()
@@ -16,7 +34,7 @@ return {
 
         require("telescope").setup({
             defaults = {
-                file_ignore_patterns = { ".git", "target", ".venv", "node_modules" },
+                file_ignore_patterns = { "^%.git/", "^target/", "^node_modules/", "^%.venv/" },
                 mappings = {
                     i = {
                         ["<C-j>"] = actions.move_selection_next,
@@ -37,11 +55,17 @@ return {
             },
             pickers = {
                 find_files = {
-                    hidden = true, -- show hidden files
+                    hidden = true, -- показывать скрытые файлы
                 },
             },
         })
 
-        require("telescope").load_extension("fzf")
+        local ok = pcall(require("telescope").load_extension, "fzf")
+        if not ok then
+            vim.notify_once(
+                "[andrey] fzf-native не собран: :Lazy build telescope-fzf-native.nvim (нужны make/cc)",
+                vim.log.levels.WARN
+            )
+        end
     end,
 }

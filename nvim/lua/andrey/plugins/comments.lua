@@ -7,10 +7,6 @@ return {
                 line = "<leader>cc",
                 block = "<leader>cb",
             },
-            opleader = {
-                line = "<leader>c",
-                -- block = "<leader>b",
-            },
         })
     end,
 }
