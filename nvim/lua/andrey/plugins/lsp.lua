@@ -9,7 +9,11 @@ return {
         config = function()
             local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-            -- Настройки по умолчанию для всех включённых серверов.
+            capabilities.workspace = capabilities.workspace or {}
+            capabilities.workspace.didChangeWatchedFiles = {
+                dynamicRegistration = true,
+            }
+
             vim.lsp.config("*", {
                 capabilities = capabilities,
             })
@@ -30,9 +34,6 @@ return {
                 },
             })
 
-            -- Буферные мапы через LspAttach вместо on_attach: некоторые конфиги
-            -- серверов (например, clangd) задают свой on_attach и иначе
-            -- перекрыли бы наш.
             vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("andrey_lsp", { clear = true }),
                 callback = function(ev)
